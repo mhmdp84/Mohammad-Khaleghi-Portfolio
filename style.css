@@ -155,4 +155,4 @@ dialog[open] .m-text>*{animation:rise .6s .2s ease both}
 @media(min-width:701px){.top{justify-content:space-between}#menu-toggle{display:none!important}#main-nav{display:flex!important;position:static;flex:0 1 auto;margin-inline-start:auto}}
 @media(prefers-reduced-motion:reduce){#main-nav,.image-viewer,.image-viewer>img{transition:none!important}}
 
-.media.image-missing::after,.m-media.image-missing::after{content:"تصویر در دسترس نیست";position:absolute;inset:0;display:grid;place-items:center;padding:16px;color:#fff;background:#17201f;font-size:.95rem;text-align:center}
+.media.image-missing::after,.m-media.image-missing::after{z-index:1;content:"تصویر در دسترس نیست";position:absolute;inset:0;display:grid;place-items:center;padding:16px;color:#fff;background:#17201f;font-size:.95rem;text-align:center}
