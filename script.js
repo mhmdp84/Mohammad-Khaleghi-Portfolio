@@ -1,33 +1,85 @@
 const $ = id => document.getElementById(id);
 const modal = $("modal");
+let activeProject = null;
 
 $("grid").append(...projects.map((p, i) => {
   const card = document.createElement("button");
-  card.type = "button"; card.className = "card";
+  card.type = "button";
+  card.className = "card";
   card.style.setProperty("--d", (i % 3) * 0.12 + "s");
-  const media = document.createElement("span"), img = document.createElement("img"), over = document.createElement("span");
-  media.className = "media"; over.className = "over"; over.textContent = "مشاهده پروژه";
+
+  const media = document.createElement("span");
+  media.className = "media";
+  media.style.setProperty("--bg", `url("${new URL(p.thumb || p.image, location.href).href}")`);
+
+  const img = document.createElement("img");
   img.src = p.thumb || p.image;
-  media.style.setProperty("--bg", `url("${new URL(img.getAttribute("src"), location.href).href}")`); img.alt = p.title; img.loading = "lazy";
-  media.append(img, over);
-  const box = document.createElement("div"), c = document.createElement("small"), t = document.createElement("h3");
-  c.textContent = p.category; t.textContent = p.title; box.append(c, t);
-  card.append(media, box);
-  card.onclick = () => {
-    $("m-img").src = p.image; $("m-img").alt = p.title;
-    $("m-title").textContent = p.title; $("m-desc").textContent = p.description;
-    modal.showModal();
-  };
+  img.alt = p.title;
+  img.loading = "lazy";
+
+  const copy = document.createElement("span");
+  copy.className = "card-copy";
+  const category = document.createElement("small");
+  category.textContent = p.category;
+  const title = document.createElement("h3");
+  title.textContent = p.title;
+  copy.append(category, title);
+
+  const hint = document.createElement("span");
+  hint.className = "preview-hint";
+  hint.textContent = "مشاهده پروژه";
+  media.append(img, copy, hint);
+  card.append(media);
+  card.onclick = () => openProject(p);
   return card;
 }));
 
+function openProject(p) {
+  activeProject = p;
+  $("m-img").src = p.image;
+  $("m-img").alt = p.title;
+  $("m-category").textContent = p.category;
+  $("m-title").textContent = p.title;
+  $("m-desc").textContent = p.description;
+  if (!modal.open) modal.showModal();
+}
+
 function closeModal() {
+  closeImageViewer();
   modal.classList.add("closing");
-  setTimeout(() => { modal.close(); modal.classList.remove("closing"); }, 240);
+  setTimeout(() => {
+    if (modal.open) modal.close();
+    modal.classList.remove("closing");
+  }, 240);
 }
 $("close").onclick = closeModal;
 modal.onclick = e => { if (e.target === modal) closeModal(); };
-modal.addEventListener("cancel", e => { e.preventDefault(); closeModal(); });
+modal.addEventListener("cancel", e => {
+  if ($("image-viewer").classList.contains("open")) {
+    e.preventDefault();
+    closeImageViewer();
+  } else {
+    e.preventDefault();
+    closeModal();
+  }
+});
+
+const imageViewer = $("image-viewer");
+function closeImageViewer() {
+  if (!imageViewer) return;
+  imageViewer.classList.remove("open");
+  imageViewer.setAttribute("aria-hidden", "true");
+}
+$("fullscreen-btn").onclick = () => {
+  $("viewer-img").src = $("m-img").src;
+  $("viewer-img").alt = $("m-img").alt;
+  imageViewer.classList.add("open");
+  imageViewer.setAttribute("aria-hidden", "false");
+};
+$("viewer-close").onclick = closeImageViewer;
+imageViewer.addEventListener("click", e => {
+  if (e.target === imageViewer) closeImageViewer();
+});
 
 // ظاهر شدن بخش‌ها هنگام اسکرول
 const io = new IntersectionObserver(list => list.forEach(e => {
