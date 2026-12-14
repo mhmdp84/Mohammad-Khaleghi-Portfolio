@@ -149,3 +149,79 @@ dialog[open] .m-text>*{animation:rise .6s .2s ease both}
   nav#main-nav a:hover{background:rgba(15,92,86,.08)}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+
+/* Responsive typography refinement: desktop and mobile */
+html{font-size:100%}
+body{font-size:1rem;line-height:1.85}
+nav{font-size:.94rem;line-height:1.6}
+.brand{font-size:1rem}
+h1{font-size:clamp(2.8rem,6.2vw,5rem);line-height:1.25}
+.latin{font-size:.78rem;line-height:1.5}
+.role{font-size:.98rem;line-height:1.6;padding:5px 22px}
+.lead{font-size:1.08rem;line-height:2}
+.btn{font-size:1rem;line-height:1.6}
+h2{font-size:clamp(1.75rem,3.2vw,2.25rem);line-height:1.45}
+.card small{font-size:.82rem;line-height:1.6}
+.card h3{font-size:1.02rem;line-height:1.75}
+.skills b{font-size:1.05rem;line-height:1.5}
+.skill-level{font-size:.88rem;line-height:1.6}
+.timeline time{font-size:.9rem;line-height:1.6}
+.timeline h3{font-size:1.12rem;line-height:1.7}
+.timeline p{font-size:1rem;line-height:1.9}
+.ways b{font-size:1.05rem;line-height:1.5}
+.ways span{font-size:.9rem;line-height:1.7}
+footer{font-size:.88rem;line-height:1.7}
+.m-text h3{font-size:1.65rem;line-height:1.6}
+.m-text p{font-size:1rem;line-height:2}
+#close{font-size:1.5rem}
+#up{font-size:1.4rem}
+
+@media(max-width:700px){
+  body{font-size:1rem;line-height:1.85}
+  .brand{font-size:.95rem}
+  nav#main-nav{font-size:.95rem}
+  h1{font-size:clamp(2.35rem,9vw,3.4rem);line-height:1.35}
+  .latin{font-size:.72rem;letter-spacing:.25em}
+  .role{font-size:.9rem;padding:4px 18px}
+  .lead{font-size:1rem;line-height:1.95}
+  .btn{font-size:.94rem;padding:9px 20px}
+  section:not(.hero){padding-block:60px}
+  h2{font-size:1.7rem;line-height:1.5;margin-bottom:26px}
+  .grid{gap:12px}
+  .card div{padding:10px 12px}
+  .card small{font-size:.76rem;line-height:1.55}
+  .card h3{font-size:.92rem;line-height:1.65}
+  .skills li{gap:10px;padding:24px 10px}
+  .skills b{font-size:1rem}
+  .skill-level{font-size:.84rem}
+  .timeline{padding-right:34px}
+  .timeline li{padding:18px 18px}
+  .timeline li::before{right:-32px}
+  .timeline li:not(:last-child)::after{right:-24px}
+  .timeline time{font-size:.84rem}
+  .timeline h3{font-size:1.02rem;line-height:1.7}
+  .timeline p{font-size:.94rem;line-height:1.85}
+  .ways{gap:12px}
+  .ways a{padding:24px 12px}
+  .ways b{font-size:1rem}
+  .ways span{font-size:.86rem;line-height:1.65}
+  .m-text{padding:24px 20px}
+  .m-text h3{font-size:1.35rem;line-height:1.6}
+  .m-text p{font-size:.96rem;line-height:1.9}
+  footer{font-size:.84rem}
+}
+@media(max-width:380px){
+  .wrap{padding-inline:14px}
+  .brand{font-size:.88rem}
+  h1{font-size:2.25rem}
+  .lead{font-size:.94rem}
+  .btn{font-size:.88rem;padding:8px 16px}
+  h2{font-size:1.55rem}
+  .grid{gap:10px}
+  .card div{padding:9px 10px}
+  .card h3{font-size:.86rem}
+  .card small{font-size:.72rem}
+  .skills li{padding:20px 8px}
+  .timeline p{font-size:.9rem}
+}
