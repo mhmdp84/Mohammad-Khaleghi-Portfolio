@@ -15,7 +15,8 @@ let projectTrigger = null;
 
 // Build project cards safely; project text is inserted as text, not HTML.
 const cards = document.createDocumentFragment();
-projects.forEach((project, index) => {
+const projectList = Array.isArray(window.projects) ? window.projects : [];
+projectList.forEach((project, index) => {
   const card = document.createElement("button");
   card.type = "button";
   card.className = "card";
