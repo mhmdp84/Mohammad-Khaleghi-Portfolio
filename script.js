@@ -172,6 +172,6 @@ document.addEventListener("keydown", event => {
     return;
   }
   if (event.key !== "Escape") return;
-  if (viewerOpen) { event.preventDefault(); event.stopPropagation(); closeImageViewer(); return;
+  if (viewerOpen) { event.preventDefault(); event.stopPropagation(); closeImageViewer(); return; }
   if (mobileNavQuery.matches && mainNav.classList.contains("open")) closeMobileMenu();
 });
