@@ -69,19 +69,34 @@ function closeImageViewer() {
   if (!imageViewer) return;
   imageViewer.classList.remove("open");
   imageViewer.setAttribute("aria-hidden", "true");
+  if (document.fullscreenElement && document.fullscreenElement === imageViewer) {
+    document.exitFullscreen().catch(() => {});
+  }
   if (!modal.open && activeProject) modal.showModal();
 }
-$("fullscreen-btn").onclick = event => {
+$("fullscreen-btn").onclick = async event => {
   event.preventDefault();
   event.stopPropagation();
   const viewerImg = $("viewer-img");
-  // Use the original project asset rather than the modal's currently rendered URL.
   viewerImg.src = activeProject ? activeProject.image : $("m-img").src;
   viewerImg.alt = activeProject ? activeProject.title : $("m-img").alt;
   if (modal.open) modal.close();
   imageViewer.classList.add("open");
   imageViewer.setAttribute("aria-hidden", "false");
+  // Request the browser's native fullscreen mode on desktop.
+  if (imageViewer.requestFullscreen) {
+    try { await imageViewer.requestFullscreen(); } catch (_) {
+      // The full-viewport overlay remains available if native fullscreen is blocked.
+    }
+  }
 };
+document.addEventListener("fullscreenchange", () => {
+  if (document.fullscreenElement !== imageViewer && imageViewer.classList.contains("open")) {
+    imageViewer.classList.remove("open");
+    imageViewer.setAttribute("aria-hidden", "true");
+    if (!modal.open && activeProject) modal.showModal();
+  }
+});
 $("viewer-close").onclick = closeImageViewer;
 imageViewer.addEventListener("click", e => {
   if (e.target === imageViewer) closeImageViewer();
