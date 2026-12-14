@@ -206,3 +206,78 @@ dialog[open] .m-text>*{animation:rise .6s .2s ease both}
   #contact .ways a{padding:10px 2px!important}
   #contact .ways span{font-size:.52rem}
 }
+
+
+/* Final contact-card alignment and unified icon palette */
+#contact .ways{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  align-items:stretch!important;
+  gap:12px!important;
+  overflow:visible!important;
+}
+#contact .ways>li{display:flex!important;min-width:0!important;align-items:stretch!important}
+#contact .ways>li>a{
+  display:flex!important;
+  flex:1 1 auto!important;
+  width:100%!important;
+  height:164px!important;
+  min-height:164px!important;
+  box-sizing:border-box!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:7px!important;
+  padding:12px 6px!important;
+}
+#contact .ways svg{
+  flex:0 0 54px!important;
+  width:54px!important;
+  height:54px!important;
+  padding:12px!important;
+  margin:0 0 2px!important;
+  box-sizing:border-box!important;
+}
+#contact .ways svg.eitaa-icon{
+  fill:var(--accent)!important;
+  stroke:none!important;
+  padding:13px!important;
+}
+#contact .ways b{line-height:1.4!important}
+#contact .ways span{
+  display:block!important;
+  width:100%!important;
+  min-height:2.7em!important;
+  line-height:1.35!important;
+  overflow-wrap:anywhere!important;
+  word-break:break-word!important;
+  text-align:center!important;
+}
+@media(max-width:700px){
+  #contact .ways{
+    grid-template-columns:repeat(4,minmax(0,1fr))!important;
+    gap:6px!important;
+    padding-inline:12px!important;
+  }
+  #contact .ways>li>a{
+    height:126px!important;
+    min-height:126px!important;
+    gap:5px!important;
+    padding:9px 3px!important;
+    border-radius:15px!important;
+  }
+  #contact .ways svg{
+    flex-basis:40px!important;
+    width:40px!important;
+    height:40px!important;
+    padding:9px!important;
+  }
+  #contact .ways svg.eitaa-icon{padding:10px!important}
+  #contact .ways b{font-size:.7rem!important}
+  #contact .ways span{font-size:.56rem!important;min-height:2.7em!important}
+}
+@media(max-width:360px){
+  #contact .ways{gap:4px!important;padding-inline:8px!important}
+  #contact .ways>li>a{height:120px!important;min-height:120px!important;padding-inline:2px!important}
+  #contact .ways span{font-size:.51rem!important}
+}
