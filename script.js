@@ -43,3 +43,27 @@ io.observe(document.querySelector(".timeline"));
 const up = $("up");
 addEventListener("scroll", () => up.classList.toggle("show", scrollY > 500), { passive: true });
 up.onclick = () => scrollTo({ top: 0, behavior: "smooth" });
+
+
+// منوی همبرگری نسخه موبایل
+const menuToggle = $("menu-toggle");
+const mainNav = $("main-nav");
+function closeMobileMenu() {
+  mainNav.classList.remove("open");
+  menuToggle.setAttribute("aria-expanded", "false");
+  menuToggle.setAttribute("aria-label", "باز کردن منو");
+  menuToggle.textContent = "☰";
+}
+menuToggle.onclick = () => {
+  const isOpen = mainNav.classList.toggle("open");
+  menuToggle.setAttribute("aria-expanded", String(isOpen));
+  menuToggle.setAttribute("aria-label", isOpen ? "بستن منو" : "باز کردن منو");
+  menuToggle.textContent = isOpen ? "×" : "☰";
+};
+mainNav.querySelectorAll("a").forEach(link => link.addEventListener("click", closeMobileMenu));
+document.addEventListener("click", event => {
+  if (!event.target.closest(".top")) closeMobileMenu();
+});
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") closeMobileMenu();
+});
