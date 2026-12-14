@@ -11,6 +11,7 @@ let activeProject = null;
 let viewerOpen = false;
 let closeTimer = null;
 let viewerLoadToken = 0;
+let projectTrigger = null;
 
 // Build project cards safely; project text is inserted as text, not HTML.
 const cards = document.createDocumentFragment();
@@ -50,6 +51,7 @@ projects.forEach((project, index) => {
 $("grid").append(cards);
 
 function openProject(project) {
+  projectTrigger = document.activeElement;
   activeProject = project;
   if (closeTimer !== null) { window.clearTimeout(closeTimer); closeTimer = null; }
   modal.classList.remove("closing");
@@ -92,6 +94,7 @@ function closeImageViewer({ closeProject = true } = {}) {
   if (closeProject && modal.open) {
     modal.close();
     activeProject = null;
+    if (projectTrigger && typeof projectTrigger.focus === "function") projectTrigger.focus();
   }
 }
 
@@ -111,6 +114,7 @@ function openImageViewer() {
     if (modal.open) modal.close();
     imageViewer.classList.add("open");
     imageViewer.setAttribute("aria-hidden", "false");
+    $("viewer-close").focus();
   };
   preload.onerror = () => { if (token === viewerLoadToken) viewerOpen = false; };
   preload.src = nextSrc;
@@ -162,7 +166,12 @@ mobileNavQuery.addEventListener("change", closeMobileMenu);
 
 // A single Escape handler coordinates the image viewer and mobile menu.
 document.addEventListener("keydown", event => {
+  if (viewerOpen && event.key === "Tab") {
+    event.preventDefault();
+    $("viewer-close").focus();
+    return;
+  }
   if (event.key !== "Escape") return;
-  if (viewerOpen) { event.preventDefault(); event.stopPropagation(); closeImageViewer(); return; }
+  if (viewerOpen) { event.preventDefault(); event.stopPropagation(); closeImageViewer(); return;
   if (mobileNavQuery.matches && mainNav.classList.contains("open")) closeMobileMenu();
 });
