@@ -65,55 +65,41 @@ modal.addEventListener("cancel", e => {
 });
 
 const imageViewer = $("image-viewer");
-function finishProjectView() {
-  imageViewer.classList.remove("open");
-  imageViewer.setAttribute("aria-hidden", "true");
-  if (document.fullscreenElement === imageViewer && document.exitFullscreen) {
-    document.exitFullscreen().catch(() => {});
-  }
-  if (modal.open) modal.close();
-}
+let viewerOpen = false;
+
 function closeImageViewer() {
   if (!imageViewer) return;
-  finishProjectView();
+  viewerOpen = false;
+  imageViewer.classList.remove("open");
+  imageViewer.setAttribute("aria-hidden", "true");
+  // Closing the artwork viewer always ends the project details view too.
+  if (modal.open) modal.close();
 }
-async function openImageViewer() {
-  if (!activeProject) return;
+function openImageViewer() {
+  if (!activeProject || viewerOpen) return;
+  viewerOpen = true;
   const viewerImg = $("viewer-img");
   viewerImg.src = activeProject.image;
   viewerImg.alt = activeProject.title;
   if (modal.open) modal.close();
   imageViewer.classList.add("open");
   imageViewer.setAttribute("aria-hidden", "false");
-  // Use native fullscreen where supported; the overlay remains the fallback.
-  if (imageViewer.requestFullscreen && !document.fullscreenElement) {
-    try { await imageViewer.requestFullscreen(); } catch (_) {}
-  }
 }
 $("fullscreen-btn").onclick = event => {
   event.preventDefault();
   event.stopPropagation();
   openImageViewer();
 };
-// Clicking the project artwork itself opens the same fullscreen viewer.
 $("m-img").addEventListener("click", openImageViewer);
 $("m-img").style.cursor = "zoom-in";
-
-document.addEventListener("fullscreenchange", () => {
-  // Leaving native fullscreen also ends the project view completely.
-  if (document.fullscreenElement !== imageViewer && imageViewer.classList.contains("open")) {
-    imageViewer.classList.remove("open");
-    imageViewer.setAttribute("aria-hidden", "true");
-    if (modal.open) modal.close();
-  }
-});
 $("viewer-close").onclick = closeImageViewer;
 imageViewer.addEventListener("click", e => {
   if (e.target === imageViewer) closeImageViewer();
 });
 document.addEventListener("keydown", e => {
-  if (e.key === "Escape" && imageViewer.classList.contains("open")) {
+  if (e.key === "Escape" && viewerOpen) {
     e.preventDefault();
+    e.stopImmediatePropagation();
     closeImageViewer();
   }
 });
