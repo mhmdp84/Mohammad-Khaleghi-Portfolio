@@ -65,36 +65,46 @@ modal.addEventListener("cancel", e => {
 });
 
 const imageViewer = $("image-viewer");
-function closeImageViewer() {
-  if (!imageViewer) return;
+function finishProjectView() {
   imageViewer.classList.remove("open");
   imageViewer.setAttribute("aria-hidden", "true");
-  if (document.fullscreenElement && document.fullscreenElement === imageViewer) {
+  if (document.fullscreenElement === imageViewer && document.exitFullscreen) {
     document.exitFullscreen().catch(() => {});
   }
-  if (!modal.open && activeProject) modal.showModal();
+  if (modal.open) modal.close();
 }
-$("fullscreen-btn").onclick = async event => {
-  event.preventDefault();
-  event.stopPropagation();
+function closeImageViewer() {
+  if (!imageViewer) return;
+  finishProjectView();
+}
+async function openImageViewer() {
+  if (!activeProject) return;
   const viewerImg = $("viewer-img");
-  viewerImg.src = activeProject ? activeProject.image : $("m-img").src;
-  viewerImg.alt = activeProject ? activeProject.title : $("m-img").alt;
+  viewerImg.src = activeProject.image;
+  viewerImg.alt = activeProject.title;
   if (modal.open) modal.close();
   imageViewer.classList.add("open");
   imageViewer.setAttribute("aria-hidden", "false");
-  // Request the browser's native fullscreen mode on desktop.
-  if (imageViewer.requestFullscreen) {
-    try { await imageViewer.requestFullscreen(); } catch (_) {
-      // The full-viewport overlay remains available if native fullscreen is blocked.
-    }
+  // Use native fullscreen where supported; the overlay remains the fallback.
+  if (imageViewer.requestFullscreen && !document.fullscreenElement) {
+    try { await imageViewer.requestFullscreen(); } catch (_) {}
   }
+}
+$("fullscreen-btn").onclick = event => {
+  event.preventDefault();
+  event.stopPropagation();
+  openImageViewer();
 };
+// Clicking the project artwork itself opens the same fullscreen viewer.
+$("m-img").addEventListener("click", openImageViewer);
+$("m-img").style.cursor = "zoom-in";
+
 document.addEventListener("fullscreenchange", () => {
+  // Leaving native fullscreen also ends the project view completely.
   if (document.fullscreenElement !== imageViewer && imageViewer.classList.contains("open")) {
     imageViewer.classList.remove("open");
     imageViewer.setAttribute("aria-hidden", "true");
-    if (!modal.open && activeProject) modal.showModal();
+    if (modal.open) modal.close();
   }
 });
 $("viewer-close").onclick = closeImageViewer;
