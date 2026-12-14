@@ -78,12 +78,30 @@ function closeImageViewer() {
 function openImageViewer() {
   if (!activeProject || viewerOpen) return;
   viewerOpen = true;
+
   const viewerImg = $("viewer-img");
-  viewerImg.src = activeProject.image;
-  viewerImg.alt = activeProject.title;
-  if (modal.open) modal.close();
-  imageViewer.classList.add("open");
-  imageViewer.setAttribute("aria-hidden", "false");
+  const nextSrc = activeProject.image;
+  const nextAlt = activeProject.title;
+  const preload = new Image();
+
+  // Keep the previous artwork hidden until the new one is fully loaded.
+  imageViewer.classList.remove("open");
+  imageViewer.setAttribute("aria-hidden", "true");
+
+  preload.onload = () => {
+    if (!viewerOpen) return;
+    viewerImg.src = nextSrc;
+    viewerImg.alt = nextAlt;
+    if (modal.open) modal.close();
+    imageViewer.classList.add("open");
+    imageViewer.setAttribute("aria-hidden", "false");
+  };
+
+  preload.onerror = () => {
+    viewerOpen = false;
+  };
+
+  preload.src = nextSrc;
 }
 $("fullscreen-btn").onclick = event => {
   event.preventDefault();
