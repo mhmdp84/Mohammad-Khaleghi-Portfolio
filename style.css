@@ -281,3 +281,7 @@ dialog[open] .m-text>*{animation:rise .6s .2s ease both}
   #contact .ways>li>a{height:120px!important;min-height:120px!important;padding-inline:2px!important}
   #contact .ways span{font-size:.51rem!important}
 }
+
+/* تیترهای نمونه‌کارها و سوابق کاری با رنگ اصلی سایت */
+#work > h2,
+#exp > h2{color:var(--accent)}
