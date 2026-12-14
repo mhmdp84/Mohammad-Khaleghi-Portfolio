@@ -12,7 +12,7 @@
 <header class="top glass">
   <a class="brand" href="#"><img src="images/logo.svg" alt="" width="36" height="36"><span>محمد خالقی</span></a>
   <button type="button" class="menu-toggle" id="menu-toggle" aria-label="باز کردن منو" aria-expanded="false" aria-controls="main-nav"><svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h11M4 17h16" /></svg></button>
-  <nav id="main-nav"><a href="#work">نمونه‌کارها</a><a href="#skills">مهارت‌ها</a><a href="#exp">سوابق</a><a href="#contact">تماس</a></nav>
+  <nav id="main-nav" aria-label="ناوبری اصلی"><a href="#work">نمونه‌کارها</a><a href="#skills">مهارت‌ها</a><a href="#exp">سوابق</a><a href="#contact">تماس</a></nav>
 </header>
 
 <main>
@@ -63,14 +63,14 @@
 </section>
 </main>
 
-<dialog id="modal">
+<dialog id="modal" aria-labelledby="m-title" aria-describedby="m-desc">
   <button type="button" id="close" aria-label="بستن">×</button>
   <div class="m-body">
     <div class="m-media"><img id="m-img" alt=""><button type="button" id="fullscreen-btn" class="fullscreen-btn" aria-label="نمایش بزرگ تصویر" title="نمایش بزرگ تصویر">⛶</button></div>
     <div class="m-text"><small id="m-category"></small><h3 id="m-title"></h3><p id="m-desc"></p></div>
   </div>
 </dialog>
-  <div class="image-viewer" id="image-viewer" aria-hidden="true">
+  <div class="image-viewer" id="image-viewer" role="dialog" aria-modal="true" aria-label="نمایش تمام‌صفحه تصویر" aria-hidden="true">
     <button type="button" class="viewer-close" id="viewer-close" aria-label="بستن تصویر">×</button>
     <img id="viewer-img" alt="">
     <span class="image-viewer-hint">برای خروج کلید Esc را بزنید یا روی فضای تیره کلیک کنید</span>
