@@ -678,3 +678,29 @@ footer{font-size:.88rem;line-height:1.7}
 @media(prefers-reduced-motion:reduce){
   #main-nav{transition:none!important}
 }
+
+
+/* Desktop: remove the hamburger control completely; keep it only on mobile */
+@media (min-width:701px){
+  header.top > #menu-toggle{
+    display:none!important;
+    visibility:hidden!important;
+    pointer-events:none!important;
+    width:0!important;
+    min-width:0!important;
+    height:0!important;
+    min-height:0!important;
+    padding:0!important;
+    margin:0!important;
+    border:0!important;
+  }
+  header.top{
+    justify-content:space-between!important;
+  }
+  header.top > #main-nav{
+    display:flex!important;
+    position:static!important;
+    flex:0 1 auto!important;
+    margin-inline-start:auto!important;
+  }
+}
