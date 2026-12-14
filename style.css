@@ -63,6 +63,7 @@ h2{font-size:clamp(1.8rem,4vw,2.4rem);font-weight:900;text-align:center;margin-b
 .ways{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .ways a{display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;padding:32px 12px;border-radius:24px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(16px);transition:transform .35s,background .35s,box-shadow .35s}
 .ways svg{width:64px;height:64px;padding:15px;border-radius:20px;background:#fff;fill:none;stroke:#0f5c56;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;margin-bottom:6px;transition:transform .45s cubic-bezier(.3,1.8,.5,1),background .3s}
+.ways svg.eitaa-icon{fill:#e66b24;stroke:none;padding:13px}
 .ways span{color:#cfe6e2;font-size:.9rem;overflow-wrap:anywhere;text-align:center}
 .ways a:hover{transform:translateY(-12px);background:rgba(255,255,255,.2);box-shadow:0 22px 40px rgba(0,0,0,.25)}
 .ways a:hover svg{transform:rotate(-12deg) scale(1.18);background:var(--mint)}
