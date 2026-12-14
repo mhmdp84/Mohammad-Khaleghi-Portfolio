@@ -313,3 +313,74 @@ footer{font-size:.88rem;line-height:1.7}
   dialog#modal .m-media .fullscreen-btn{position:absolute;top:9px;right:9px;left:auto;bottom:auto;z-index:10;width:40px;height:40px}
   dialog#modal .m-media img{max-height:50vh}
 }
+
+
+/* Final mobile project-detail and fullscreen layout */
+@media(max-width:700px){
+  dialog#modal{
+    width:calc(100vw - 24px);
+    max-width:560px;
+    max-height:88dvh;
+    border-radius:20px;
+    overflow:auto;
+    background:#fff;
+  }
+  dialog#modal .m-body{display:flex;flex-direction:column;gap:0}
+  dialog#modal .m-media{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    min-height:0;
+    height:auto;
+    max-height:58dvh;
+    padding:48px 12px 8px;
+    background:#101817;
+  }
+  dialog#modal .m-media img{
+    display:block;
+    width:auto;
+    height:auto;
+    max-width:100%;
+    max-height:calc(58dvh - 56px);
+    object-fit:contain;
+    margin:auto;
+  }
+  dialog#modal #close{top:8px;left:8px}
+  dialog#modal .m-media .fullscreen-btn{top:8px;right:8px;left:auto}
+  dialog#modal .m-text{
+    align-self:stretch;
+    padding:14px 20px 20px;
+    text-align:right;
+  }
+  dialog#modal .m-text h3{margin-bottom:6px;font-size:1.22rem}
+  dialog#modal .m-text p{font-size:.92rem;line-height:1.8}
+  dialog#modal .m-text small{font-size:.8rem;color:var(--muted)}
+}
+
+/* Center the full-screen artwork consistently on phones and desktop */
+.image-viewer{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:12px;
+  overflow:hidden;
+}
+.image-viewer img{
+  display:block;
+  position:static;
+  width:auto;
+  height:auto;
+  max-width:calc(100vw - 24px);
+  max-height:calc(100dvh - 24px);
+  margin:auto;
+  object-fit:contain;
+  transform:none!important;
+}
+@media(max-width:700px){
+  .image-viewer img{
+    max-width:calc(100vw - 20px);
+    max-height:calc(100dvh - 20px);
+  }
+  .image-viewer-hint{display:none}
+}
