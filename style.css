@@ -303,3 +303,13 @@ footer{font-size:.88rem;line-height:1.7}
   max-height:96vh;
   max-height:96dvh;
 }
+
+
+/* Mobile project modal: reserve a separate control bar above the artwork */
+@media(max-width:700px){
+  dialog#modal{position:fixed;inset:0;margin:auto;width: min(94vw, 560px);max-height:90dvh;overflow:auto}
+  dialog#modal #close{position:absolute;top:9px;left:9px;right:auto;z-index:10;width:40px;height:40px}
+  dialog#modal .m-media{position:relative;padding:58px 0 0;min-height:58px}
+  dialog#modal .m-media .fullscreen-btn{position:absolute;top:9px;right:9px;left:auto;bottom:auto;z-index:10;width:40px;height:40px}
+  dialog#modal .m-media img{max-height:50vh}
+}
