@@ -69,16 +69,24 @@ function closeImageViewer() {
   if (!imageViewer) return;
   imageViewer.classList.remove("open");
   imageViewer.setAttribute("aria-hidden", "true");
+  if (!modal.open && activeProject) modal.showModal();
 }
 $("fullscreen-btn").onclick = () => {
   $("viewer-img").src = $("m-img").src;
   $("viewer-img").alt = $("m-img").alt;
+  if (modal.open) modal.close();
   imageViewer.classList.add("open");
   imageViewer.setAttribute("aria-hidden", "false");
 };
 $("viewer-close").onclick = closeImageViewer;
 imageViewer.addEventListener("click", e => {
   if (e.target === imageViewer) closeImageViewer();
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && imageViewer.classList.contains("open")) {
+    e.preventDefault();
+    closeImageViewer();
+  }
 });
 
 // ظاهر شدن بخش‌ها هنگام اسکرول
