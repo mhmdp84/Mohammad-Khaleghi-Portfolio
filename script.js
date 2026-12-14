@@ -1,154 +1,152 @@
 const $ = id => document.getElementById(id);
 const modal = $("modal");
-let activeProject = null;
+const imageViewer = $("image-viewer");
+const viewerImg = $("viewer-img");
+const menuToggle = $("menu-toggle");
+const mainNav = $("main-nav");
+const mobileNavQuery = window.matchMedia("(max-width: 700px)");
+const up = $("up");
 
-$("grid").append(...projects.map((p, i) => {
+let activeProject = null;
+let viewerOpen = false;
+let closeTimer = null;
+let viewerLoadToken = 0;
+
+// Build project cards safely; project text is inserted as text, not HTML.
+const cards = document.createDocumentFragment();
+projects.forEach((project, index) => {
   const card = document.createElement("button");
   card.type = "button";
   card.className = "card";
-  card.style.setProperty("--d", (i % 3) * 0.12 + "s");
+  card.style.setProperty("--d", (index % 3) * 0.12 + "s");
 
   const media = document.createElement("span");
   media.className = "media";
-  media.style.setProperty("--bg", `url("${new URL(p.thumb || p.image, location.href).href}")`);
+  media.style.setProperty("--bg", 'url("' + new URL(project.thumb || project.image, document.baseURI).href + '")');
 
-  const img = document.createElement("img");
-  img.src = p.thumb || p.image;
-  img.alt = p.title;
-  img.loading = "lazy";
+  const image = document.createElement("img");
+  image.src = project.thumb || project.image;
+  image.alt = project.title;
+  image.loading = "lazy";
+  image.decoding = "async";
+  image.addEventListener("error", () => { media.classList.add("image-missing"); image.hidden = true; }, { once: true });
 
   const copy = document.createElement("span");
   copy.className = "card-copy";
   const category = document.createElement("small");
-  category.textContent = p.category;
+  category.textContent = project.category;
   const title = document.createElement("h3");
-  title.textContent = p.title;
+  title.textContent = project.title;
   copy.append(category, title);
 
   const hint = document.createElement("span");
   hint.className = "preview-hint";
   hint.textContent = "مشاهده پروژه";
-  media.append(img, copy, hint);
+  media.append(image, copy, hint);
   card.append(media);
-  card.onclick = () => openProject(p);
-  return card;
-}));
+  card.addEventListener("click", () => openProject(project));
+  cards.append(card);
+});
+$("grid").append(cards);
 
-function openProject(p) {
-  activeProject = p;
-  $("m-img").src = p.image;
-  $("m-img").alt = p.title;
-  $("m-category").textContent = p.category;
-  $("m-title").textContent = p.title;
-  $("m-desc").textContent = p.description;
+function openProject(project) {
+  activeProject = project;
+  if (closeTimer !== null) { window.clearTimeout(closeTimer); closeTimer = null; }
+  modal.classList.remove("closing");
+  const modalImage = $("m-img");
+  modalImage.hidden = false;
+  modalImage.onerror = () => { modalImage.hidden = true; };
+  modalImage.src = project.image;
+  modalImage.alt = project.title;
+  $("m-category").textContent = project.category;
+  $("m-title").textContent = project.title;
+  $("m-desc").textContent = project.description;
   if (!modal.open) modal.showModal();
 }
 
 function closeModal() {
-  closeImageViewer();
+  if (!modal.open || closeTimer !== null) return;
+  closeImageViewer({ closeProject: false });
   modal.classList.add("closing");
-  setTimeout(() => {
+  closeTimer = window.setTimeout(() => {
     if (modal.open) modal.close();
     modal.classList.remove("closing");
+    closeTimer = null;
+    activeProject = null;
   }, 240);
 }
-$("close").onclick = closeModal;
-modal.onclick = e => { if (e.target === modal) closeModal(); };
-modal.addEventListener("cancel", e => {
-  if ($("image-viewer").classList.contains("open")) {
-    e.preventDefault();
-    closeImageViewer();
-  } else {
-    e.preventDefault();
-    closeModal();
-  }
+$("close").addEventListener("click", closeModal);
+modal.addEventListener("click", event => { if (event.target === modal) closeModal(); });
+modal.addEventListener("cancel", event => {
+  event.preventDefault();
+  if (viewerOpen) closeImageViewer({ closeProject: false });
+  else closeModal();
 });
 
-const imageViewer = $("image-viewer");
-let viewerOpen = false;
-
-function closeImageViewer() {
-  if (!imageViewer) return;
+function closeImageViewer({ closeProject = true } = {}) {
+  viewerLoadToken++;
   viewerOpen = false;
   imageViewer.classList.remove("open");
   imageViewer.setAttribute("aria-hidden", "true");
-  // Closing the artwork viewer always ends the project details view too.
-  if (modal.open) modal.close();
+  if (closeProject && modal.open) {
+    modal.close();
+    activeProject = null;
+  }
 }
+
 function openImageViewer() {
   if (!activeProject || viewerOpen) return;
   viewerOpen = true;
-
-  const viewerImg = $("viewer-img");
+  const token = ++viewerLoadToken;
   const nextSrc = activeProject.image;
   const nextAlt = activeProject.title;
   const preload = new Image();
-
-  // Keep the previous artwork hidden until the new one is fully loaded.
   imageViewer.classList.remove("open");
   imageViewer.setAttribute("aria-hidden", "true");
-
   preload.onload = () => {
-    if (!viewerOpen) return;
+    if (!viewerOpen || token !== viewerLoadToken) return;
     viewerImg.src = nextSrc;
     viewerImg.alt = nextAlt;
     if (modal.open) modal.close();
     imageViewer.classList.add("open");
     imageViewer.setAttribute("aria-hidden", "false");
   };
-
-  preload.onerror = () => {
-    viewerOpen = false;
-  };
-
+  preload.onerror = () => { if (token === viewerLoadToken) viewerOpen = false; };
   preload.src = nextSrc;
 }
-$("fullscreen-btn").onclick = event => {
-  event.preventDefault();
-  event.stopPropagation();
-  openImageViewer();
-};
+$("fullscreen-btn").addEventListener("click", event => { event.preventDefault(); event.stopPropagation(); openImageViewer(); });
 $("m-img").addEventListener("click", openImageViewer);
 $("m-img").style.cursor = "zoom-in";
-$("viewer-close").onclick = closeImageViewer;
-imageViewer.addEventListener("click", e => {
-  if (e.target === imageViewer) closeImageViewer();
+$("viewer-close").addEventListener("click", () => closeImageViewer());
+imageViewer.addEventListener("click", event => { if (event.target === imageViewer) closeImageViewer(); });
+
+// Reveal sections when they enter the viewport, with a fallback for older browsers.
+const revealTargets = document.querySelectorAll("h2, .card, .skills li, .timeline li, .ways li");
+revealTargets.forEach((element, index) => {
+  element.classList.add("reveal");
+  element.style.setProperty("--d", (index % 4) * 0.12 + "s");
 });
-document.addEventListener("keydown", e => {
-  if (e.key === "Escape" && viewerOpen) {
-    e.preventDefault();
-    e.stopImmediatePropagation();
-    closeImageViewer();
-  }
-});
+if ("IntersectionObserver" in window) {
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("in");
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.1 });
+  revealTargets.forEach(element => observer.observe(element));
+} else { revealTargets.forEach(element => element.classList.add("in")); }
 
-// ظاهر شدن بخش‌ها هنگام اسکرول
-const io = new IntersectionObserver(list => list.forEach(e => {
-  if (!e.isIntersecting) return;
-  e.target.classList.add(e.target.matches(".timeline") ? "draw" : "in");
-  io.unobserve(e.target);
-}), { threshold: 0.1 });
-document.querySelectorAll(".skills li, .timeline li, .ways li").forEach((el, i) => el.style.setProperty("--d", (i % 4) * 0.12 + "s"));
-document.querySelectorAll("h2, .card, .skills li, .timeline li, .ways li").forEach(el => { el.classList.add("reveal"); io.observe(el); });
-io.observe(document.querySelector(".timeline"));
+// Back-to-top control.
+window.addEventListener("scroll", () => up.classList.toggle("show", window.scrollY > 500), { passive: true });
+up.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
 
-// دکمه برگشت به بالا
-const up = $("up");
-addEventListener("scroll", () => up.classList.toggle("show", scrollY > 500), { passive: true });
-up.onclick = () => scrollTo({ top: 0, behavior: "smooth" });
-
-
-// Responsive navigation: desktop links stay visible; mobile uses a stable toggle.
-const menuToggle = $("menu-toggle");
-const mainNav = $("main-nav");
-const mobileNavQuery = window.matchMedia("(max-width: 700px)");
-
+// Mobile navigation.
 function closeMobileMenu() {
   mainNav.classList.remove("open");
   menuToggle.setAttribute("aria-expanded", "false");
   menuToggle.setAttribute("aria-label", "باز کردن منو");
 }
-
 function toggleMobileMenu() {
   if (!mobileNavQuery.matches) return;
   const isOpen = !mainNav.classList.contains("open");
@@ -156,26 +154,14 @@ function toggleMobileMenu() {
   menuToggle.setAttribute("aria-expanded", String(isOpen));
   menuToggle.setAttribute("aria-label", isOpen ? "بستن منو" : "باز کردن منو");
 }
-
-menuToggle.addEventListener("click", event => {
-  event.preventDefault();
-  event.stopPropagation();
-  toggleMobileMenu();
-});
-
-mainNav.querySelectorAll("a").forEach(link => {
-  link.addEventListener("click", closeMobileMenu);
-});
-
-document.addEventListener("click", event => {
-  if (mobileNavQuery.matches && !event.target.closest(".top")) closeMobileMenu();
-});
-
-document.addEventListener("keydown", event => {
-  if (event.key === "Escape") closeMobileMenu();
-});
-
+menuToggle.addEventListener("click", event => { event.preventDefault(); event.stopPropagation(); toggleMobileMenu(); });
+mainNav.querySelectorAll("a").forEach(link => link.addEventListener("click", closeMobileMenu));
+document.addEventListener("click", event => { if (mobileNavQuery.matches && !event.target.closest(".top")) closeMobileMenu(); });
 mobileNavQuery.addEventListener("change", closeMobileMenu);
+
+// A single Escape handler coordinates the image viewer and mobile menu.
 document.addEventListener("keydown", event => {
-  if (event.key === "Escape") closeMobileMenu();
+  if (event.key !== "Escape") return;
+  if (viewerOpen) { event.preventDefault(); event.stopPropagation(); closeImageViewer(); return; }
+  if (mobileNavQuery.matches && mainNav.classList.contains("open")) closeMobileMenu();
 });
