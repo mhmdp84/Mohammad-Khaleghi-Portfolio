@@ -162,3 +162,47 @@ dialog[open] .m-text>*{animation:rise .6s .2s ease both}
 /* Fail-safe: page content must remain visible even if reveal scripting fails */
 .reveal{opacity:1!important;translate:0 0!important}
 .reveal.in{opacity:1!important;translate:0 0!important}
+
+
+/* Contact methods: force four equal columns on every screen */
+#contact .ways{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:clamp(8px,1.5vw,16px)!important;
+  width:100%;
+  max-width:1080px;
+  overflow:visible!important;
+  padding-inline:20px!important;
+  align-items:stretch;
+}
+#contact .ways li{min-width:0!important;width:100%;flex:none!important}
+#contact .ways a{
+  width:100%;
+  min-width:0;
+  min-height:100%;
+  padding:clamp(12px,2.2vw,28px) 6px!important;
+  overflow:hidden;
+}
+#contact .ways svg{width:clamp(34px,5vw,56px);height:clamp(34px,5vw,56px);padding:9px}
+#contact .ways b{font-size:clamp(.78rem,1.2vw,.95rem);white-space:nowrap}
+#contact .ways span{
+  display:block;
+  max-width:100%;
+  font-size:clamp(.58rem,.9vw,.82rem);
+  line-height:1.5;
+  overflow-wrap:anywhere;
+  word-break:break-word;
+  text-align:center;
+}
+@media(max-width:700px){
+  #contact .ways{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important;padding-inline:12px!important}
+  #contact .ways a{padding:12px 3px!important;border-radius:15px}
+  #contact .ways svg{width:36px;height:36px;padding:8px;margin-bottom:2px}
+  #contact .ways b{font-size:.72rem}
+  #contact .ways span{font-size:.57rem;line-height:1.35}
+}
+@media(max-width:360px){
+  #contact .ways{gap:4px!important;padding-inline:8px!important}
+  #contact .ways a{padding:10px 2px!important}
+  #contact .ways span{font-size:.52rem}
+}
