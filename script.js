@@ -138,25 +138,44 @@ addEventListener("scroll", () => up.classList.toggle("show", scrollY > 500), { p
 up.onclick = () => scrollTo({ top: 0, behavior: "smooth" });
 
 
-// منوی همبرگری نسخه موبایل
+// Responsive navigation: desktop links stay visible; mobile uses a stable toggle.
 const menuToggle = $("menu-toggle");
 const mainNav = $("main-nav");
+const mobileNavQuery = window.matchMedia("(max-width: 700px)");
+
 function closeMobileMenu() {
   mainNav.classList.remove("open");
   menuToggle.setAttribute("aria-expanded", "false");
   menuToggle.setAttribute("aria-label", "باز کردن منو");
-  menuToggle.textContent = "☰";
 }
-menuToggle.onclick = () => {
-  const isOpen = mainNav.classList.toggle("open");
+
+function toggleMobileMenu() {
+  if (!mobileNavQuery.matches) return;
+  const isOpen = !mainNav.classList.contains("open");
+  mainNav.classList.toggle("open", isOpen);
   menuToggle.setAttribute("aria-expanded", String(isOpen));
   menuToggle.setAttribute("aria-label", isOpen ? "بستن منو" : "باز کردن منو");
-  menuToggle.textContent = isOpen ? "×" : "☰";
-};
-mainNav.querySelectorAll("a").forEach(link => link.addEventListener("click", closeMobileMenu));
-document.addEventListener("click", event => {
-  if (!event.target.closest(".top")) closeMobileMenu();
+}
+
+menuToggle.addEventListener("click", event => {
+  event.preventDefault();
+  event.stopPropagation();
+  toggleMobileMenu();
 });
+
+mainNav.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", closeMobileMenu);
+});
+
+document.addEventListener("click", event => {
+  if (mobileNavQuery.matches && !event.target.closest(".top")) closeMobileMenu();
+});
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") closeMobileMenu();
+});
+
+mobileNavQuery.addEventListener("change", closeMobileMenu);
 document.addEventListener("keydown", event => {
   if (event.key === "Escape") closeMobileMenu();
 });
