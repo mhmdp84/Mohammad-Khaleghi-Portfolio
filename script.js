@@ -71,9 +71,13 @@ function closeImageViewer() {
   imageViewer.setAttribute("aria-hidden", "true");
   if (!modal.open && activeProject) modal.showModal();
 }
-$("fullscreen-btn").onclick = () => {
-  $("viewer-img").src = $("m-img").src;
-  $("viewer-img").alt = $("m-img").alt;
+$("fullscreen-btn").onclick = event => {
+  event.preventDefault();
+  event.stopPropagation();
+  const viewerImg = $("viewer-img");
+  // Use the original project asset rather than the modal's currently rendered URL.
+  viewerImg.src = activeProject ? activeProject.image : $("m-img").src;
+  viewerImg.alt = activeProject ? activeProject.title : $("m-img").alt;
   if (modal.open) modal.close();
   imageViewer.classList.add("open");
   imageViewer.setAttribute("aria-hidden", "false");
