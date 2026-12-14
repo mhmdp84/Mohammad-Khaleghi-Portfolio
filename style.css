@@ -225,3 +225,31 @@ footer{font-size:.88rem;line-height:1.7}
   .skills li{padding:20px 8px}
   .timeline p{font-size:.9rem}
 }
+
+
+/* Portfolio cards: contained artwork, soft image fill, dark gradient and overlaid details */
+.media{aspect-ratio:3/4;background:#111;isolation:isolate;display:block}
+.media::before{content:"";position:absolute;inset:35% -12px -12px;z-index:0;background-image:var(--bg);background-position:center;background-size:cover;filter:blur(20px) brightness(.62);transform:scale(1.08);opacity:.95}
+.media img{position:relative;z-index:0;display:block;width:100%;height:100%;object-fit:contain;object-position:top center;background:transparent;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.media::after{content:"";position:absolute;inset:32% 0 0;z-index:1;background:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.28) 30%,rgba(0,0,0,.96) 100%);pointer-events:none}
+.card{position:relative;padding:0;text-align:right;transition:transform .22s,box-shadow .22s}
+.card>.media{width:100%}
+.card-copy{position:absolute;z-index:4;right:0;left:0;bottom:0;padding:36px 17px 17px;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+.card-copy small{display:block;color:rgba(255,255,255,.82);font-size:.8rem;line-height:1.5}
+.card-copy h3{margin:3px 0 0;font-size:1.05rem;line-height:1.6;font-weight:700}
+.media .preview-hint{position:absolute;z-index:3;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.28);color:#fff;font-weight:700;opacity:0;transition:opacity .3s}
+.card:hover .media .preview-hint,.card:focus-visible .media .preview-hint{opacity:1}
+.card:hover .media img,.card:focus-visible .media img{transform:scale(1.045)}
+.card:hover,.card:focus-visible{transform:translateY(-5px);box-shadow:0 16px 34px rgba(8,59,55,.12);outline:2px solid rgba(15,92,86,.25);outline-offset:2px}
+.m-media{position:relative;isolation:isolate}
+.fullscreen-btn{position:absolute;z-index:3;top:12px;left:12px;width:42px;height:42px;display:grid;place-items:center;border:1px solid #ffffff66;border-radius:12px;background:#071714bb;color:#fff;font:700 1.45rem/1 Arial,sans-serif;cursor:pointer;backdrop-filter:blur(8px)}
+.fullscreen-btn:hover{background:var(--accent)}
+.image-viewer{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:48px 28px;background:rgba(0,0,0,.68);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .32s ease,visibility .32s ease}
+.image-viewer.open{opacity:1;visibility:visible;pointer-events:auto}
+.image-viewer img{display:block;max-width:min(94vw,1500px);max-height:calc(100vh - 96px);width:auto;height:auto;object-fit:contain;border-radius:8px;box-shadow:0 18px 70px rgba(0,0,0,.4);transform:scale(.96);transition:transform .38s cubic-bezier(.2,.75,.25,1)}
+.image-viewer.open img{transform:scale(1)}
+.viewer-close{position:absolute;top:18px;left:20px;width:44px;height:44px;border:1px solid #ffffff70;border-radius:13px;background:rgba(12,18,17,.72);color:#fff;font:700 1.7rem/1 Arial,sans-serif;cursor:pointer;backdrop-filter:blur(8px)}
+.viewer-close:hover{background:var(--accent)}
+.image-viewer-hint{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);color:#ffffffb8;font-size:.82rem;white-space:nowrap}
+@media(max-width:700px){.card-copy{padding:9px 10px 12px}.card-copy h3{font-size:.9rem}.card-copy small{font-size:.78rem}}
+@media(max-width:380px){.card-copy{padding:8px 9px 10px}.card-copy h3{font-size:.86rem}.card-copy small{font-size:.72rem}}
