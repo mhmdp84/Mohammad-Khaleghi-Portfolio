@@ -528,3 +528,27 @@ footer{font-size:.88rem;line-height:1.7}
 }
 .menu-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .menu-toggle:active .menu-icon{transform:scale(.94)!important}
+
+
+/* Make the mobile menu control clearly visible against the light header */
+@media(max-width:700px){
+  .menu-toggle{
+    width:42px!important;
+    min-width:42px!important;
+    height:42px!important;
+    min-height:42px!important;
+    border:1px solid #0a4944!important;
+    border-radius:12px!important;
+    background:#0f5c56!important;
+    box-shadow:0 3px 9px rgba(6,40,37,.22)!important;
+    cursor:pointer!important;
+  }
+  .menu-toggle .menu-icon path{
+    stroke:#fff!important;
+    stroke-width:2!important;
+  }
+  .menu-toggle:active{
+    background:#084943!important;
+    box-shadow:0 1px 4px rgba(6,40,37,.2)!important;
+  }
+}
