@@ -384,3 +384,33 @@ footer{font-size:.88rem;line-height:1.7}
   }
   .image-viewer-hint{display:none}
 }
+
+
+/* Mobile fullscreen image: anchor to the exact viewport center */
+@media(max-width:700px){
+  .image-viewer{
+    position:fixed;
+    inset:0;
+    width:100vw;
+    height:100vh;
+    height:100dvh;
+    padding:0;
+    display:block;
+    overflow:hidden;
+  }
+  .image-viewer img{
+    position:absolute;
+    left:50%;
+    top:50%;
+    right:auto;
+    bottom:auto;
+    display:block;
+    width:auto;
+    height:auto;
+    max-width:calc(100vw - 20px);
+    max-height:calc(100dvh - 20px);
+    margin:0;
+    transform:translate(-50%,-50%)!important;
+    object-fit:contain;
+  }
+}
