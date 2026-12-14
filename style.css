@@ -261,3 +261,28 @@ footer{font-size:.88rem;line-height:1.7}
 .image-viewer.open img{transform:scale(1)}
 .viewer-close{position:fixed;top:16px;left:16px;z-index:2}
 .image-viewer-hint{position:fixed;bottom:8px;left:50%;transform:translateX(-50%);color:#ffffffb8;font-size:.8rem;white-space:nowrap}
+
+
+/* Fix: separate the dialog close and fullscreen controls on narrow screens */
+@media(max-width:700px){
+  #close{top:10px;left:10px;width:40px;height:40px}
+  .fullscreen-btn{top:10px;right:10px;left:auto;width:40px;height:40px}
+  .m-media{padding-top:0}
+}
+
+/* Reliable full-screen image sizing across portrait and landscape artwork */
+.image-viewer{overflow:hidden;overscroll-behavior:contain}
+.image-viewer img{
+  max-width:96vw;
+  max-height:96vh;
+  max-height:96dvh;
+  width:auto;
+  height:auto;
+  object-fit:contain;
+}
+@media(max-width:700px){
+  .image-viewer{padding:12px}
+  .image-viewer img{max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px)}
+  .viewer-close{top:10px;left:10px}
+  .image-viewer-hint{bottom:8px;font-size:.7rem}
+}
