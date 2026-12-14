@@ -488,3 +488,43 @@ footer{font-size:.88rem;line-height:1.7}
     var(--accent) 13px 15px
   )!important;
 }
+
+
+/* Fresh custom SVG menu icon: centered independently of font metrics */
+.menu-toggle{
+  position:relative!important;
+  display:grid!important;
+  place-items:center!important;
+  box-sizing:border-box!important;
+  width:40px!important;
+  min-width:40px!important;
+  height:40px!important;
+  min-height:40px!important;
+  padding:0!important;
+  margin:0!important;
+  line-height:normal!important;
+  font-size:initial!important;
+  text-indent:0!important;
+  appearance:none;
+  -webkit-appearance:none;
+}
+.menu-toggle::before{content:none!important;display:none!important}
+.menu-toggle .menu-icon{
+  display:block!important;
+  position:static!important;
+  width:22px!important;
+  height:22px!important;
+  margin:0!important;
+  padding:0!important;
+  overflow:visible!important;
+  transform:none!important;
+}
+.menu-toggle .menu-icon path{
+  fill:none!important;
+  stroke:var(--accent)!important;
+  stroke-width:1.8!important;
+  stroke-linecap:round!important;
+  stroke-linejoin:round!important;
+}
+.menu-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.menu-toggle:active .menu-icon{transform:scale(.94)!important}
