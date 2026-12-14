@@ -55,7 +55,8 @@ function openProject(project) {
   modal.classList.remove("closing");
   const modalImage = $("m-img");
   modalImage.hidden = false;
-  modalImage.onerror = () => { modalImage.hidden = true; };
+  modalImage.parentElement.classList.remove("image-missing");
+  modalImage.onerror = () => { modalImage.hidden = true; modalImage.parentElement.classList.add("image-missing"); };
   modalImage.src = project.image;
   modalImage.alt = project.title;
   $("m-category").textContent = project.category;
