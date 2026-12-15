@@ -68,6 +68,7 @@ h2{font-size:clamp(1.8rem,4vw,2.4rem);font-weight:900;text-align:center;margin-b
 .ways a{display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;padding:32px 12px;border-radius:24px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(16px);transition:transform .35s,background .35s,box-shadow .35s}
 .ways svg{width:64px;height:64px;padding:15px;border-radius:20px;background:#fff;fill:none;stroke:#0f5c56;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;margin-bottom:6px;transition:transform .45s cubic-bezier(.3,1.8,.5,1),background .3s}
 .ways svg.eitaa-icon{fill:#e66b24;stroke:none;padding:13px}
+.ways svg.bale-icon{fill:var(--accent);stroke:none;padding:13px}
 .ways span{color:#cfe6e2;font-size:.9rem;overflow-wrap:anywhere;text-align:center}
 .ways a:hover{transform:translateY(-12px);background:rgba(255,255,255,.2);box-shadow:0 22px 40px rgba(0,0,0,.25)}
 .ways a:hover svg{transform:rotate(-12deg) scale(1.18);background:var(--mint)}
@@ -171,7 +172,7 @@ dialog[open] .m-text>*{animation:rise .6s .2s ease both}
 /* Contact methods: force four equal columns on every screen */
 #contact .ways{
   display:grid!important;
-  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  grid-template-columns:repeat(5,minmax(0,1fr))!important;
   gap:clamp(8px,1.5vw,16px)!important;
   width:100%;
   max-width:1080px;
@@ -199,7 +200,7 @@ dialog[open] .m-text>*{animation:rise .6s .2s ease both}
   text-align:center;
 }
 @media(max-width:700px){
-  #contact .ways{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important;padding-inline:12px!important}
+  #contact .ways{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:6px!important;padding-inline:12px!important}
   #contact .ways a{padding:12px 3px!important;border-radius:15px}
   #contact .ways svg{width:36px;height:36px;padding:8px;margin-bottom:2px}
   #contact .ways b{font-size:.72rem}
@@ -215,7 +216,7 @@ dialog[open] .m-text>*{animation:rise .6s .2s ease both}
 /* Final contact-card alignment and unified icon palette */
 #contact .ways{
   display:grid!important;
-  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  grid-template-columns:repeat(5,minmax(0,1fr))!important;
   align-items:stretch!important;
   gap:12px!important;
   overflow:visible!important;
@@ -242,7 +243,8 @@ dialog[open] .m-text>*{animation:rise .6s .2s ease both}
   margin:0 0 2px!important;
   box-sizing:border-box!important;
 }
-#contact .ways svg.eitaa-icon{
+#contact .ways svg.eitaa-icon,
+#contact .ways svg.bale-icon{
   fill:var(--accent)!important;
   stroke:none!important;
   padding:13px!important;
@@ -259,7 +261,7 @@ dialog[open] .m-text>*{animation:rise .6s .2s ease both}
 }
 @media(max-width:700px){
   #contact .ways{
-    grid-template-columns:repeat(4,minmax(0,1fr))!important;
+    grid-template-columns:repeat(5,minmax(0,1fr))!important;
     gap:6px!important;
     padding-inline:12px!important;
   }
@@ -276,7 +278,7 @@ dialog[open] .m-text>*{animation:rise .6s .2s ease both}
     height:40px!important;
     padding:9px!important;
   }
-  #contact .ways svg.eitaa-icon{padding:10px!important}
+  #contact .ways svg.eitaa-icon,#contact .ways svg.bale-icon{padding:10px!important}
   #contact .ways b{font-size:.7rem!important}
   #contact .ways span{font-size:.56rem!important;min-height:2.7em!important}
 }
