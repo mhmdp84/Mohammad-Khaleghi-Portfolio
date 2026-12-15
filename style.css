@@ -59,6 +59,10 @@ h2{font-size:clamp(1.8rem,4vw,2.4rem);font-weight:900;text-align:center;margin-b
 .timeline li.in::after{transform:scaleY(1)}
 .timeline time{color:var(--accent);font-size:.9rem}
 .timeline p{color:var(--muted)}
+.timeline .org{font-weight:700;margin:2px 0 10px}
+.timeline .duties{list-style:disc;padding-right:20px;margin:0;color:var(--muted);line-height:1.9}
+.timeline .duties li{position:static;background:none;border-radius:0;padding:0;margin:0;box-shadow:none}
+.timeline .duties li::before,.timeline .duties li::after{content:none!important;display:none}
 
 .ways{list-style:none;display:flex;flex-direction:row;flex-wrap:nowrap;align-items:stretch;justify-content:center;gap:16px;overflow-x:auto;padding-inline:8px}
 .ways a{display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;padding:32px 12px;border-radius:24px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(16px);transition:transform .35s,background .35s,box-shadow .35s}

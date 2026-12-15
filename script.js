@@ -127,7 +127,7 @@ $("viewer-close").addEventListener("click", () => closeImageViewer());
 imageViewer.addEventListener("click", event => { if (event.target === imageViewer) closeImageViewer(); });
 
 // Reveal sections when they enter the viewport, with a fallback for older browsers.
-const revealTargets = document.querySelectorAll("h2, .card, .skills li, .timeline li, .ways li");
+const revealTargets = document.querySelectorAll("h2, .card, .skills li, .timeline > li, .ways li");
 revealTargets.forEach((element, index) => {
   element.classList.add("reveal");
   element.style.setProperty("--d", (index % 4) * 0.12 + "s");
